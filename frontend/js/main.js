@@ -1,28 +1,16 @@
 
 import { api } from "./api.js";
 
-console.log("AgroTrace CR: interfaz cargada correctamente");
-
 async function cargarDashboard() {
 
     const estado = document.getElementById("estadoConexion");
 
     const modulos = [
-        {
-            ruta: "users",
-            elemento: "totalUsuarios"
-        },
-        {
-            ruta: "organizations",
-            elemento: "totalOrganizaciones"
-        },
-        {
-            ruta: "farms",
-            elemento: "totalFincas"
-        }
+        ["users", "totalUsuarios"],
+        ["organizations", "totalOrganizaciones"],
+        ["farms", "totalFincas"]
     ];
 
-    // Comprobar conexión con el backend
     try {
 
         await api.comprobarConexion();
@@ -31,53 +19,34 @@ async function cargarDashboard() {
         estado.className =
             "badge rounded-pill text-bg-success";
 
-        console.log("Conexión con el backend exitosa");
-
     } catch (error) {
 
         estado.textContent = "Servidor desconectado";
         estado.className =
             "badge rounded-pill text-bg-danger";
 
-        console.error("Error de conexión:", error);
+        console.error(error);
     }
 
-    // Consultar los registros de cada colección
     await Promise.all(
-        modulos.map(async modulo => {
+        modulos.map(async ([modulo, id]) => {
 
-            const elemento = document.getElementById(
-                modulo.elemento
-            );
+            const elemento = document.getElementById(id);
 
             try {
 
-                const registros = await api.listar(
-                    modulo.ruta
-                );
+                const datos = await api.listar(modulo);
 
-                elemento.textContent = registros.length;
-
-                console.log(
-                    modulo.ruta,
-                    registros.length,
-                    "registros encontrados"
-                );
+                elemento.textContent = datos.length;
 
             } catch (error) {
 
                 elemento.textContent = "--";
 
-                console.error(
-                    `Error al consultar ${modulo.ruta}:`,
-                    error
-                );
+                console.error(modulo, error);
             }
         })
     );
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    cargarDashboard
-);
+cargarDashboard();
