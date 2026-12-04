@@ -1,0 +1,65 @@
+
+body {
+    background-color: #f3f8f2;
+}
+
+.titulo-modulo {
+    color: #164e36;
+    font-weight: 700;
+}
+
+.panel-crud {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.panel-crud h4 {
+    color: #164e36;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #34463a;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+
+.table thead th {
+    background-color: #164e36;
+    color: white;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.acciones-crud {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.footer {
+    margin-top: 40px;
+}

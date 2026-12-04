@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                🌱 AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <h1 class="titulo-modulo">👨‍🌾 Gestión de usuarios</h1>
+        <p class="text-muted">
+            Administración de productores, compradores y usuarios.
+        </p>
+
+        <div id="mensaje" class="d-none" role="status"></div>
+
+        <section class="panel-crud">
+
+            <h4 id="tituloFormulario">Registrar usuario</h4>
+
+            <form id="formulario">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <label class="form-label">Primer nombre</label>
+                        <input id="firstName" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Segundo nombre</label>
+                        <input id="middleName" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Primer apellido</label>
+                        <input id="firstSurname" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Segundo apellido</label>
+                        <input id="secondSurname" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Tipo de identificación</label>
+                        <select id="idType" class="form-select" required>
+                            <option value="national_id">Cédula nacional</option>
+                            <option value="passport">Pasaporte</option>
+                            <option value="dimex">DIMEX</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Identificación</label>
+                        <input id="idNumber" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Correo electrónico</label>
+                        <input id="email" type="email" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">Código de país</label>
+                        <input id="countryCode" class="form-control" value="506" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Teléfono</label>
+                        <input id="phone" type="tel" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Contraseña</label>
+                        <input id="password" type="password"
+                            class="form-control" minlength="8"
+                            autocomplete="new-password">
+
+                        <small class="text-muted">
+                            Al editar, déjala vacía para conservarla.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Rol</label>
+
+                        <select id="role" class="form-select">
+                            <option value="producer">Productor</option>
+                            <option value="buyer">Comprador</option>
+                            <option value="carrier">Transportista</option>
+                            <option value="certifier">Certificador</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Estado</label>
+
+                        <select id="status" class="form-select">
+                            <option value="active">Activo</option>
+                            <option value="inactive">Inactivo</option>
+                            <option value="suspended">Suspendido</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button id="btnGuardar" type="submit" class="btn btn-success">
+                        Guardar registro
+                    </button>
+
+                    <button id="btnLimpiar" type="button" class="btn btn-outline-secondary">
+                        Limpiar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="panel-crud">
+
+            <h4>Usuarios registrados</h4>
+
+            <input id="buscador" class="form-control mb-3"
+                placeholder="Buscar usuario...">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Identificación</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaRegistros"></tbody>
+
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer text-center">
+        <p class="mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+    </footer>
+
+    <script type="module" src="js/users.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fincas | AgroTrace CR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crud.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark navbar-agro">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                🌱 AgroTrace CR
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <h1 class="titulo-modulo">🚜 Gestión de fincas</h1>
+        <p class="text-muted">
+            Administración de fincas y productores agrícolas.
+        </p>
+
+        <div id="mensaje" class="d-none" role="status"></div>
+
+        <section class="panel-crud">
+
+            <h4 id="tituloFormulario">Registrar finca</h4>
+
+            <form id="formulario">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Productor asociado</label>
+
+                        <select id="producerId" class="form-select" required>
+                            <option value="">Seleccione un productor</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre de la finca</label>
+                        <input id="name" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Provincia</label>
+                        <input id="province" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Cantón</label>
+                        <input id="canton" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Distrito</label>
+                        <input id="district" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Dirección exacta</label>
+                        <input id="addressLine" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Código postal</label>
+                        <input id="postalCode" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Longitud</label>
+                        <input id="longitude" type="number" step="any"
+                            min="-180" max="180" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Latitud</label>
+                        <input id="latitude" type="number" step="any"
+                            min="-90" max="90" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Área en hectáreas</label>
+                        <input id="areaHectares" type="number"
+                            step="any" min="0.000001"
+                            class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Altitud en metros</label>
+                        <input id="altitudeMeters" type="number"
+                            step="any" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button id="btnGuardar" type="submit" class="btn btn-success">
+                        Guardar registro
+                    </button>
+
+                    <button id="btnLimpiar" type="button" class="btn btn-outline-secondary">
+                        Limpiar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="panel-crud">
+
+            <h4>Fincas registradas</h4>
+
+            <input id="buscador" class="form-control mb-3"
+                placeholder="Buscar finca...">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Finca</th>
+                            <th>Productor</th>
+                            <th>Provincia</th>
+                            <th>Área (ha)</th>
+                            <th>Altitud (m)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaRegistros"></tbody>
+
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer text-center">
+        <p class="mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+    </footer>
+
+    <script type="module" src="js/farms.js"></script>
+
+</body>
+</html>

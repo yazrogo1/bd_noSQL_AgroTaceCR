@@ -19,11 +19,12 @@ async function solicitar(ruta, metodo = "GET", datos) {
         opciones
     );
 
-    const resultado = await respuesta.json();
+    const resultado = await respuesta.json().catch(() => ({}));
 
     if (!respuesta.ok) {
         throw new Error(
-            resultado.mensaje || "Error de comunicación"
+            resultado.mensaje ||
+            `Error HTTP ${respuesta.status}`
         );
     }
 
@@ -49,17 +50,10 @@ export const api = {
     },
 
     actualizar(modulo, id, datos) {
-        return solicitar(
-            `${modulo}/${id}`,
-            "PUT",
-            datos
-        );
+        return solicitar(`${modulo}/${id}`, "PUT", datos);
     },
 
     eliminar(modulo, id) {
-        return solicitar(
-            `${modulo}/${id}`,
-            "DELETE"
-        );
+        return solicitar(`${modulo}/${id}`, "DELETE");
     }
 };
