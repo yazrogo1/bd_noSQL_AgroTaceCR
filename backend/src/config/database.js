@@ -4,26 +4,25 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const uri = process.env.MONGODB_URI;
-
-if (!uri) {
-    throw new Error("No se encontró MONGODB_URI en el archivo .env");
-}
-
-const client = new MongoClient(uri);
-
-let database;
+let db;
+let client;
 
 export async function connectDB() {
     try {
+        if (db) return db;
+
+        client = new MongoClient(process.env.MONGODB_URI);
+
         await client.connect();
 
-        database = client.db("AgroTraceCR");
+        db = client.db(process.env.DB_NAME);
 
-        console.log("Conexión con MongoDB exitosa");
-        console.log("Base de datos: AgroTraceCR");
+        await db.command({ ping: 1 });
 
-        return database;
+        console.log("Conexión exitosa a MongoDB");
+        console.log(`Base de datos: ${db.databaseName}`);
+
+        return db;
 
     } catch (error) {
         console.error("Error al conectar con MongoDB:", error);
@@ -32,10 +31,9 @@ export async function connectDB() {
 }
 
 export function getDB() {
-    if (!database) {
+    if (!db) {
         throw new Error("La base de datos no está conectada");
     }
 
-    return database;
+    return db;
 }
-

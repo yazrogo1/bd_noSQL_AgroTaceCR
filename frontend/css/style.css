@@ -1,0 +1,117 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f9f5;
+    color: #26352b;
+}
+
+.navbar-agro {
+    background-color: #174d35;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #e4f1df, #f5f8ed);
+    padding: 85px 0;
+}
+
+.etiqueta, .subtitulo {
+    color: #39834f;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 18px 0;
+    color: #174d35;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #536357;
+    max-width: 600px;
+}
+
+.hero-icon {
+    font-size: 150px;
+}
+
+.btn-agro {
+    background-color: #287747;
+    color: white;
+    padding: 12px 25px;
+}
+
+.btn-agro:hover {
+    background-color: #174d35;
+    color: white;
+}
+
+.modulo-card {
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s;
+}
+
+.modulo-card:hover {
+    transform: translateY(-5px);
+}
+
+.modulo-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.modulo-card h4 {
+    color: #174d35;
+    font-weight: bold;
+}
+
+.modulo-card p {
+    color: #68756b;
+    min-height: 55px;
+}
+
+.seccion-info {
+    background-color: #e8f1e5;
+    padding: 55px 15px;
+}
+
+.seccion-info h2 {
+    color: #174d35;
+    font-weight: bold;
+}
+
+.seccion-info p {
+    color: #536357;
+}
+
+.footer {
+    background-color: #174d35;
+    color: white;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-icon {
+        font-size: 100px;
+    }
+}

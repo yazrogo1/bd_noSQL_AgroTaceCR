@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTrace CR | Plataforma agrícola</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-agro">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🌱 AgroTrace CR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Acerca de</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="etiqueta">TECNOLOGÍA PARA EL CAMPO</span>
+                    <h1>Conectamos el campo con el futuro</h1>
+                    <p>
+                        Una plataforma para registrar productores, organizaciones
+                        y fincas, facilitando la gestión y trazabilidad agrícola
+                        de Costa Rica.
+                    </p>
+                    <a href="#modulos" class="btn btn-agro btn-lg">
+                        Explorar módulos
+                    </a>
+                </div>
+                <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                    <div class="hero-icon">🌾</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5" id="modulos">
+
+        <div class="text-center mb-5">
+            <span class="subtitulo">ADMINISTRACIÓN</span>
+            <h2 class="fw-bold">Módulos principales</h2>
+            <p class="text-muted">
+                Gestiona la información de AgroTrace CR.
+            </p>
+
+            <!-- Estado de conexión con el backend -->
+            <span id="estadoConexion"
+                  class="badge rounded-pill text-bg-secondary"
+                  role="status">
+                Comprobando conexión...
+            </span>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- TARJETA USUARIOS -->
+            <div class="col-md-4">
+                <div class="card modulo-card h-100">
+                    <div class="card-body">
+                        <div class="modulo-icon">👨‍🌾</div>
+                        <h4>Usuarios</h4>
+                        <p>
+                            Registro y administración de
+                            productores y compradores.
+                        </p>
+
+                        <!-- Contador dinámico -->
+                        <div class="my-3 p-3 bg-light rounded">
+                            <h2 id="totalUsuarios"
+                                class="fw-bold text-success mb-1">
+                                --
+                            </h2>
+                            <small class="text-muted">
+                                Usuarios registrados
+                            </small>
+                        </div>
+
+                        <a href="#" class="btn btn-outline-success">
+                            Ver módulo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA ORGANIZACIONES -->
+            <div class="col-md-4">
+                <div class="card modulo-card h-100">
+                    <div class="card-body">
+                        <div class="modulo-icon">🏢</div>
+                        <h4>Organizaciones</h4>
+                        <p>
+                            Gestión de empresas, restaurantes
+                            y otras organizaciones.
+                        </p>
+
+                        <!-- Contador dinámico -->
+                        <div class="my-3 p-3 bg-light rounded">
+                            <h2 id="totalOrganizaciones"
+                                class="fw-bold text-success mb-1">
+                                --
+                            </h2>
+                            <small class="text-muted">
+                                Organizaciones registradas
+                            </small>
+                        </div>
+
+                        <a href="#" class="btn btn-outline-success">
+                            Ver módulo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA FINCAS -->
+            <div class="col-md-4">
+                <div class="card modulo-card h-100">
+                    <div class="card-body">
+                        <div class="modulo-icon">🚜</div>
+                        <h4>Fincas</h4>
+                        <p>
+                            Registro de fincas, ubicación,
+                            área y datos del productor.
+                        </p>
+
+                        <!-- Contador dinámico -->
+                        <div class="my-3 p-3 bg-light rounded">
+                            <h2 id="totalFincas"
+                                class="fw-bold text-success mb-1">
+                                --
+                            </h2>
+                            <small class="text-muted">
+                                Fincas registradas
+                            </small>
+                        </div>
+
+                        <a href="#" class="btn btn-outline-success">
+                            Ver módulo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="seccion-info" id="nosotros">
+        <div class="container text-center">
+            <h2>AgroTrace CR</h2>
+            <p>
+                Impulsamos la comercialización directa y la trazabilidad
+                de los productos agrícolas costarricenses.
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer text-center">
+        <p class="mb-0">
+            © 2026 AgroTrace CR | Universidad Fidélitas
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
